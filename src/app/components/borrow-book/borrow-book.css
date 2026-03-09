@@ -1,0 +1,17 @@
+.borrow-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 300px;
+  padding-top: 8px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.borrow-info {
+  color: rgba(0, 0, 0, 0.6);
+  font-size: 13px;
+  margin-top: 4px;
+}

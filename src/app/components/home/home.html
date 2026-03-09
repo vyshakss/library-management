@@ -1,0 +1,131 @@
+<div class="home-container">
+  <div class="hero-section">
+    <h1>Welcome to the Library Management System</h1>
+    <p>Browse, borrow, and manage books with ease.</p>
+  </div>
+
+  <!-- Dashboard Statistics -->
+  <div *ngIf="stats$ | async as stats" class="stats-grid">
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <mat-icon class="stat-icon books-icon">menu_book</mat-icon>
+        <div class="stat-value">{{ stats.totalBooks }}</div>
+        <div class="stat-label">Total Books</div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <mat-icon class="stat-icon available-icon">check_circle</mat-icon>
+        <div class="stat-value">{{ stats.availableBooks }}</div>
+        <div class="stat-label">Available</div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <mat-icon class="stat-icon borrowed-icon">book</mat-icon>
+        <div class="stat-value">{{ stats.borrowedBooks }}</div>
+        <div class="stat-label">Borrowed</div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card" [class.overdue-card]="stats.overdueBooks > 0">
+      <mat-card-content>
+        <mat-icon class="stat-icon overdue-icon">warning</mat-icon>
+        <div class="stat-value">{{ stats.overdueBooks }}</div>
+        <div class="stat-label">Overdue</div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <mat-icon class="stat-icon members-icon">people</mat-icon>
+        <div class="stat-value">{{ stats.totalMembers }}</div>
+        <div class="stat-label">Members</div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <mat-icon class="stat-icon transactions-icon">receipt_long</mat-icon>
+        <div class="stat-value">{{ stats.totalTransactions }}</div>
+        <div class="stat-label">Transactions</div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Quick Actions -->
+  <h2 class="section-title">Quick Actions</h2>
+  <div class="features-grid">
+    <mat-card class="feature-card" routerLink="/books">
+      <mat-card-header>
+        <mat-icon mat-card-avatar class="feature-icon">menu_book</mat-icon>
+        <mat-card-title>Browse Books</mat-card-title>
+        <mat-card-subtitle>Explore our collection</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <p>View the complete catalog of books with filtering by genre, author, and availability.</p>
+      </mat-card-content>
+      <mat-card-actions>
+        <button mat-button color="primary" routerLink="/books">View Catalog</button>
+      </mat-card-actions>
+    </mat-card>
+
+    <mat-card class="feature-card" routerLink="/borrow">
+      <mat-card-header>
+        <mat-icon mat-card-avatar class="feature-icon">book</mat-icon>
+        <mat-card-title>Borrow Books</mat-card-title>
+        <mat-card-subtitle>Check out a book</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <p>Browse available books and borrow them with your member ID. 14-day borrowing period.</p>
+      </mat-card-content>
+      <mat-card-actions>
+        <button mat-button color="primary" routerLink="/borrow">Borrow Now</button>
+      </mat-card-actions>
+    </mat-card>
+
+    <mat-card class="feature-card" routerLink="/return">
+      <mat-card-header>
+        <mat-icon mat-card-avatar class="feature-icon">assignment_return</mat-icon>
+        <mat-card-title>Return Books</mat-card-title>
+        <mat-card-subtitle>Return borrowed books</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <p>View all currently borrowed books and process returns. Overdue books are highlighted.</p>
+      </mat-card-content>
+      <mat-card-actions>
+        <button mat-button color="primary" routerLink="/return">Return Books</button>
+      </mat-card-actions>
+    </mat-card>
+
+    <mat-card class="feature-card" routerLink="/members">
+      <mat-card-header>
+        <mat-icon mat-card-avatar class="feature-icon">people</mat-icon>
+        <mat-card-title>Manage Members</mat-card-title>
+        <mat-card-subtitle>Member administration</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <p>View registered members, add new members, and manage member records.</p>
+      </mat-card-content>
+      <mat-card-actions>
+        <button mat-button color="primary" routerLink="/members">View Members</button>
+      </mat-card-actions>
+    </mat-card>
+
+    <mat-card class="feature-card" routerLink="/transactions">
+      <mat-card-header>
+        <mat-icon mat-card-avatar class="feature-icon">receipt_long</mat-icon>
+        <mat-card-title>Transaction History</mat-card-title>
+        <mat-card-subtitle>View all activity</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <p>Browse the complete history of borrow and return transactions.</p>
+      </mat-card-content>
+      <mat-card-actions>
+        <button mat-button color="primary" routerLink="/transactions">View History</button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+</div>

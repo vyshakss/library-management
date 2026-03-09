@@ -1,0 +1,21 @@
+<div class="login-container">
+  <mat-card class="login-card">
+    <mat-card-header>
+      <mat-card-title>Member Login</mat-card-title>
+      <mat-card-subtitle>Enter your Member ID to access borrowing features</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <form (ngSubmit)="login()" class="login-form">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Member ID</mat-label>
+          <input matInput [(ngModel)]="memberId" name="memberId" placeholder="e.g., 101" required>
+        </mat-form-field>
+
+        <button mat-raised-button color="primary" type="submit" class="full-width">
+          Login
+        </button>
+      </form>
+      <p class="hint">Demo IDs: 101, 102, 103, 104</p>
+    </mat-card-content>
+  </mat-card>
+</div>

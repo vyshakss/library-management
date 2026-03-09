@@ -1,0 +1,106 @@
+<mat-toolbar color="primary" class="navbar">
+  <button mat-icon-button class="mobile-menu-btn" (click)="toggleMobileMenu()">
+    <mat-icon>{{ mobileMenuOpen ? 'close' : 'menu' }}</mat-icon>
+  </button>
+
+  <mat-icon class="logo-icon">local_library</mat-icon>
+  <span class="title">Library Management System</span>
+  <span class="spacer"></span>
+
+  <nav class="desktop-nav">
+    <a mat-button routerLink="/" routerLinkActive="active-link" [routerLinkActiveOptions]="{exact: true}">
+      <mat-icon>home</mat-icon> Home
+    </a>
+    <a mat-button routerLink="/books" routerLinkActive="active-link">
+      <mat-icon>menu_book</mat-icon> Books
+    </a>
+    <a mat-button routerLink="/members" routerLinkActive="active-link">
+      <mat-icon>people</mat-icon> Members
+    </a>
+    <a mat-button routerLink="/borrow" routerLinkActive="active-link">
+      <mat-icon>book</mat-icon> Borrow
+    </a>
+    <a mat-button routerLink="/return" routerLinkActive="active-link">
+      <mat-icon>assignment_return</mat-icon> Return
+    </a>
+    <a mat-button routerLink="/transactions" routerLinkActive="active-link">
+      <mat-icon>receipt_long</mat-icon> History
+    </a>
+
+    <ng-container *ngIf="isLoggedIn$ | async; else desktopLoginBtn">
+      <button mat-button [matMenuTriggerFor]="userMenu">
+        <mat-icon>account_circle</mat-icon>
+        <span *ngIf="currentMember$ | async as member">{{ member.name }}</span>
+      </button>
+      <mat-menu #userMenu="matMenu">
+        <button mat-menu-item (click)="logout()">
+          <mat-icon>logout</mat-icon> Logout
+        </button>
+      </mat-menu>
+    </ng-container>
+
+    <ng-template #desktopLoginBtn>
+      <a mat-button routerLink="/login" routerLinkActive="active-link">
+        <mat-icon>login</mat-icon> Login
+      </a>
+    </ng-template>
+  </nav>
+</mat-toolbar>
+
+<!-- Mobile navigation drawer -->
+<div class="mobile-nav-overlay" *ngIf="mobileMenuOpen" (click)="closeMobileMenu()"></div>
+<nav class="mobile-nav" [class.open]="mobileMenuOpen">
+  <mat-nav-list>
+    <a mat-list-item routerLink="/" (click)="closeMobileMenu()"
+       routerLinkActive="active-mobile-link" [routerLinkActiveOptions]="{exact: true}">
+      <mat-icon matListItemIcon>home</mat-icon>
+      <span matListItemTitle>Home</span>
+    </a>
+    <a mat-list-item routerLink="/books" (click)="closeMobileMenu()"
+       routerLinkActive="active-mobile-link">
+      <mat-icon matListItemIcon>menu_book</mat-icon>
+      <span matListItemTitle>Books</span>
+    </a>
+    <a mat-list-item routerLink="/members" (click)="closeMobileMenu()"
+       routerLinkActive="active-mobile-link">
+      <mat-icon matListItemIcon>people</mat-icon>
+      <span matListItemTitle>Members</span>
+    </a>
+    <a mat-list-item routerLink="/borrow" (click)="closeMobileMenu()"
+       routerLinkActive="active-mobile-link">
+      <mat-icon matListItemIcon>book</mat-icon>
+      <span matListItemTitle>Borrow</span>
+    </a>
+    <a mat-list-item routerLink="/return" (click)="closeMobileMenu()"
+       routerLinkActive="active-mobile-link">
+      <mat-icon matListItemIcon>assignment_return</mat-icon>
+      <span matListItemTitle>Return</span>
+    </a>
+    <a mat-list-item routerLink="/transactions" (click)="closeMobileMenu()"
+       routerLinkActive="active-mobile-link">
+      <mat-icon matListItemIcon>receipt_long</mat-icon>
+      <span matListItemTitle>History</span>
+    </a>
+
+    <mat-divider></mat-divider>
+
+    <ng-container *ngIf="isLoggedIn$ | async; else mobileLoginBtn">
+      <div mat-list-item class="mobile-user-info" *ngIf="currentMember$ | async as member">
+        <mat-icon matListItemIcon>account_circle</mat-icon>
+        <span matListItemTitle>{{ member.name }}</span>
+      </div>
+      <a mat-list-item (click)="logout()">
+        <mat-icon matListItemIcon>logout</mat-icon>
+        <span matListItemTitle>Logout</span>
+      </a>
+    </ng-container>
+
+    <ng-template #mobileLoginBtn>
+      <a mat-list-item routerLink="/login" (click)="closeMobileMenu()"
+         routerLinkActive="active-mobile-link">
+        <mat-icon matListItemIcon>login</mat-icon>
+        <span matListItemTitle>Login</span>
+      </a>
+    </ng-template>
+  </mat-nav-list>
+</nav>

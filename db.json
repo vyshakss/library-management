@@ -1,0 +1,192 @@
+{
+  "books": [
+    {
+      "id": "2",
+      "title": "To Kill a Mockingbird",
+      "author": "Harper Lee",
+      "genre": "Classic",
+      "isAvailable": true,
+      "coverImage": "https://covers.openlibrary.org/b/isbn/9780061120084-L.jpg",
+      "isbn": "978-0061120084",
+      "publishedYear": 1960,
+      "description": "The unforgettable novel of a childhood in a sleepy Southern town and the crisis of conscience that rocked it."
+    },
+    {
+      "id": "3",
+      "title": "1984",
+      "author": "George Orwell",
+      "genre": "Dystopian",
+      "isAvailable": false,
+      "memberId": "101",
+      "borrowDate": "2026-02-10T00:00:00.000Z",
+      "dueDate": "2026-02-24T00:00:00.000Z",
+      "coverImage": "https://covers.openlibrary.org/b/isbn/9780451524935-L.jpg",
+      "isbn": "978-0451524935",
+      "publishedYear": 1949,
+      "description": "A dystopian novel set in a totalitarian society ruled by Big Brother."
+    },
+    {
+      "id": "4",
+      "title": "The Hobbit",
+      "author": "J.R.R. Tolkien",
+      "genre": "Fantasy",
+      "isAvailable": true,
+      "coverImage": "https://covers.openlibrary.org/b/isbn/9780547928227-L.jpg",
+      "isbn": "978-0547928227",
+      "publishedYear": 1937,
+      "description": "Bilbo Baggins is a hobbit who enjoys a comfortable life, until the wizard Gandalf shows up."
+    },
+    {
+      "id": "5",
+      "title": "Pride and Prejudice",
+      "author": "Jane Austen",
+      "genre": "Romance",
+      "isAvailable": false,
+      "coverImage": "https://covers.openlibrary.org/b/isbn/9780141439518-L.jpg",
+      "isbn": "978-0141439518",
+      "publishedYear": 1813,
+      "description": "A romantic novel of manners that satirizes issues of marriage, morality, and misconceptions.",
+      "memberId": "102",
+      "borrowDate": "2026-03-05T06:16:10.920Z",
+      "dueDate": "2026-03-19T06:16:10.920Z"
+    },
+    {
+      "id": "6",
+      "title": "The Catcher in the Rye",
+      "author": "J.D. Salinger",
+      "genre": "Classic",
+      "isAvailable": true,
+      "coverImage": "https://covers.openlibrary.org/b/isbn/9780316769488-L.jpg",
+      "isbn": "978-0316769488",
+      "publishedYear": 1951,
+      "description": "The story of Holden Caulfield's experiences in New York City after being expelled from prep school."
+    },
+    {
+      "id": "7",
+      "title": "Brave New World",
+      "author": "Aldous Huxley",
+      "genre": "Dystopian",
+      "isAvailable": false,
+      "memberId": "102",
+      "borrowDate": "2026-02-01T00:00:00.000Z",
+      "dueDate": "2026-02-15T00:00:00.000Z",
+      "coverImage": "https://covers.openlibrary.org/b/isbn/9780060850524-L.jpg",
+      "isbn": "978-0060850524",
+      "publishedYear": 1932,
+      "description": "A dystopian novel set in a futuristic World State of genetically modified citizens."
+    },
+    {
+      "id": "8",
+      "title": "Harry Potter and the Sorcerer's Stone",
+      "author": "J.K. Rowling",
+      "genre": "Fantasy",
+      "isAvailable": true,
+      "coverImage": "https://covers.openlibrary.org/b/isbn/9780590353427-L.jpg",
+      "isbn": "978-0590353427",
+      "publishedYear": 1997,
+      "description": "Harry Potter discovers he is a wizard on his eleventh birthday."
+    },
+    {
+      "id": "9",
+      "title": "The Lord of the Rings",
+      "author": "J.R.R. Tolkien",
+      "genre": "Fantasy",
+      "isAvailable": true,
+      "coverImage": "https://covers.openlibrary.org/b/isbn/9780618640157-L.jpg",
+      "isbn": "978-0618640157",
+      "publishedYear": 1954,
+      "description": "An epic high-fantasy novel about the quest to destroy the One Ring."
+    },
+    {
+      "id": "10",
+      "title": "Jane Eyre",
+      "author": "Charlotte Bronte",
+      "genre": "Romance",
+      "isAvailable": true,
+      "coverImage": "https://covers.openlibrary.org/b/isbn/9780141441146-L.jpg",
+      "isbn": "978-0141441146",
+      "publishedYear": 1847,
+      "description": "The story of a young woman's growth to adulthood and her love for Mr. Rochester."
+    },
+    {
+      "id": "1772288714758",
+      "title": "Percy Jackson and the Lightning Thief",
+      "author": "Rick Riordan",
+      "genre": "Science Fiction",
+      "isbn": "978-8-141-34680-9",
+      "publishedYear": 2005,
+      "description": "12-year-old Percy discovers he is a demigod son of Poseidon. Accused of stealing Zeus's master lightning bolt, Percy must travel across America to the Underworld with friends Annabeth and Grover to prevent a war among the gods.",
+      "coverImage": "data:image/jpeg;base64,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",
+      "isAvailable": true
+    }
+  ],
+  "members": [
+    {
+      "id": "101",
+      "name": "John Doe",
+      "email": "john.doe@example.com",
+      "membershipDate": "2023-01-15T00:00:00.000Z",
+      "borrowedBooks": [
+        "3"
+      ]
+    },
+    {
+      "id": "102",
+      "name": "Jane Smith",
+      "email": "jane.smith@example.com",
+      "membershipDate": "2023-05-20T00:00:00.000Z",
+      "borrowedBooks": [
+        "7",
+        "5"
+      ]
+    },
+    {
+      "id": "103",
+      "name": "Alice Johnson",
+      "email": "alice.johnson@example.com",
+      "membershipDate": "2024-03-10T00:00:00.000Z",
+      "borrowedBooks": []
+    },
+    {
+      "id": "104",
+      "name": "Bob Williams",
+      "email": "bob.williams@example.com",
+      "membershipDate": "2024-08-22T00:00:00.000Z",
+      "borrowedBooks": []
+    },
+    {
+      "id": "1772691175705",
+      "name": "ddad",
+      "email": "da@gmail.cpm",
+      "phone": "12364",
+      "membershipDate": "2026-03-05T06:12:55.705Z",
+      "borrowedBooks": []
+    }
+  ],
+  "transactions": [
+    {
+      "id": "1",
+      "bookId": "3",
+      "memberId": "101",
+      "bookTitle": "1984",
+      "date": "2026-02-10T00:00:00.000Z",
+      "type": "borrow"
+    },
+    {
+      "id": "2",
+      "bookId": "7",
+      "memberId": "102",
+      "bookTitle": "Brave New World",
+      "date": "2026-02-01T00:00:00.000Z",
+      "type": "borrow"
+    },
+    {
+      "id": "1772691370947",
+      "bookId": "5",
+      "memberId": "102",
+      "bookTitle": "Pride and Prejudice",
+      "date": "2026-03-05T06:16:10.947Z",
+      "type": "borrow"
+    }
+  ]
+}

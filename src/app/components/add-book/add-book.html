@@ -1,0 +1,76 @@
+<div class="container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>{{ isEditMode ? 'Edit Book' : 'Add New Book' }}</mat-card-title>
+      <mat-card-subtitle>{{ isEditMode ? 'Update the book details below' : 'Fill in the book details below' }}</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <form #bookForm="ngForm" (ngSubmit)="onSubmit(bookForm)" class="book-form">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Title</mat-label>
+          <input matInput [(ngModel)]="book.title" name="title" required #title="ngModel">
+          <mat-error *ngIf="title.invalid && title.touched">Title is required</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Author</mat-label>
+          <input matInput [(ngModel)]="book.author" name="author" required #author="ngModel">
+          <mat-error *ngIf="author.invalid && author.touched">Author is required</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Genre</mat-label>
+          <mat-select [(ngModel)]="book.genre" name="genre" required #genre="ngModel">
+            <mat-option *ngFor="let g of genres" [value]="g">{{ g }}</mat-option>
+          </mat-select>
+          <mat-error *ngIf="genre.invalid && genre.touched">Genre is required</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>ISBN</mat-label>
+          <input matInput [(ngModel)]="book.isbn" name="isbn" #isbn="ngModel"
+                 pattern="^[0-9][0-9 -]{8,16}[0-9X]$">
+          <mat-error *ngIf="isbn.errors?.['pattern']">Enter a valid ISBN-10 or ISBN-13</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Published Year</mat-label>
+          <input matInput type="number" [(ngModel)]="book.publishedYear" name="publishedYear"
+                 #publishedYear="ngModel" min="1000" [max]="currentYear">
+          <mat-error *ngIf="publishedYear.errors?.['min']">Year must be after 1000</mat-error>
+          <mat-error *ngIf="publishedYear.errors?.['max']">Year cannot be in the future</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Description</mat-label>
+          <textarea matInput [(ngModel)]="book.description" name="description" rows="4"></textarea>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Cover Image URL</mat-label>
+          <input matInput [(ngModel)]="book.coverImage" name="coverImage"
+                 placeholder="Leave empty to auto-generate from ISBN">
+          <mat-hint *ngIf="!book.coverImage && book.isbn">Cover will be fetched automatically from ISBN</mat-hint>
+        </mat-form-field>
+
+        <div *ngIf="book.coverImage || book.isbn" class="cover-preview">
+          <p class="preview-label">Cover Preview:</p>
+          <img [src]="book.coverImage || getCoverUrl() || '/no-cover.svg'"
+               alt="Cover preview" class="preview-img"
+               (error)="onCoverError($event)" (load)="onCoverLoad($event)">
+        </div>
+
+        <div class="form-actions">
+          <button mat-raised-button color="primary" type="submit">
+            {{ isEditMode ? 'Save Changes' : 'Add Book' }}
+          </button>
+          <button mat-button type="button" [routerLink]="isEditMode ? ['/books', editBookId] : ['/books']">Cancel</button>
+        </div>
+
+        <p *ngIf="bookForm.invalid && bookForm.submitted" class="form-error-hint">
+          Please fix the highlighted errors above before submitting.
+        </p>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

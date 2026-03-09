@@ -1,0 +1,24 @@
+<h1 mat-dialog-title>Borrow Book</h1>
+<div mat-dialog-content>
+  <p *ngIf="data.bookTitle">Borrowing: <strong>{{ data.bookTitle }}</strong></p>
+  <form [formGroup]="borrowForm" class="borrow-form">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Select Member</mat-label>
+      <mat-select formControlName="memberId">
+        <mat-option *ngFor="let member of members$ | async" [value]="member.id">
+          {{ member.name }} (ID: {{ member.id }})
+        </mat-option>
+      </mat-select>
+      <mat-error *ngIf="memberIdControl?.hasError('required')">
+        Please select a member
+      </mat-error>
+    </mat-form-field>
+  </form>
+  <p class="borrow-info">The book will be due for return in 14 days.</p>
+</div>
+<div mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()">Cancel</button>
+  <button mat-raised-button color="primary" (click)="onSubmit()" [disabled]="borrowForm.invalid">
+    Confirm Borrow
+  </button>
+</div>

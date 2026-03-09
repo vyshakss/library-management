@@ -1,0 +1,190 @@
+<div class="book-list-container">
+  <div class="header-row">
+    <h2>{{ isBorrowMode ? 'Borrow a Book' : 'Book Catalog' }}</h2>
+    <button mat-raised-button color="primary" routerLink="/books/add"
+      *ngIf="!isBorrowMode && (isLoggedIn$ | async)">
+      <mat-icon>add</mat-icon> Add Book
+    </button>
+    <button mat-stroked-button color="primary" routerLink="/login"
+      *ngIf="!isBorrowMode && !(isLoggedIn$ | async)"
+      matTooltip="Log in to add new books">
+      <mat-icon>login</mat-icon> Log in to Add Book
+    </button>
+  </div>
+
+  <p *ngIf="isBorrowMode" class="mode-hint">
+    Select an available book below and click "Borrow" to check it out.
+  </p>
+
+  <!-- Filter Controls -->
+  <div class="filter-row">
+    <mat-form-field appearance="outline" class="filter-field">
+      <mat-label>Search by Title</mat-label>
+      <input matInput [(ngModel)]="searchTitle" (ngModelChange)="onFilterChange()" placeholder="Enter book title">
+      <mat-icon matSuffix>search</mat-icon>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="filter-field">
+      <mat-label>Search by Author</mat-label>
+      <input matInput [(ngModel)]="searchAuthor" (ngModelChange)="onFilterChange()" placeholder="Enter author name">
+      <mat-icon matSuffix>person_search</mat-icon>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="filter-field">
+      <mat-label>Filter by Genre</mat-label>
+      <mat-select [(ngModel)]="selectedGenre" (selectionChange)="onFilterChange()">
+        <mat-option value="all">All Genres</mat-option>
+        <mat-option *ngFor="let genre of genres" [value]="genre">{{ genre }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="filter-field" *ngIf="!isBorrowMode">
+      <mat-label>Availability</mat-label>
+      <mat-select [(ngModel)]="selectedAvailability" (selectionChange)="onFilterChange()">
+        <mat-option value="all">All</mat-option>
+        <mat-option value="available">Available</mat-option>
+        <mat-option value="borrowed">Borrowed</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <button mat-button (click)="clearFilters()" class="clear-btn">Clear Filters</button>
+  </div>
+
+  <!-- Sort Controls -->
+  <div class="sort-row">
+    <mat-form-field appearance="outline" class="sort-field">
+      <mat-label>Sort by</mat-label>
+      <mat-select [(ngModel)]="sortBy" (selectionChange)="onSortChange()">
+        <mat-option value="title">Title</mat-option>
+        <mat-option value="author">Author</mat-option>
+        <mat-option value="year">Published Year</mat-option>
+        <mat-option value="genre">Genre</mat-option>
+        <mat-option value="status">Availability</mat-option>
+      </mat-select>
+    </mat-form-field>
+    <button mat-icon-button (click)="toggleSortDirection()" matTooltip="Toggle sort direction">
+      <mat-icon>{{ sortDirection === 'asc' ? 'arrow_upward' : 'arrow_downward' }}</mat-icon>
+    </button>
+    <span *ngIf="useServerPagination" class="pagination-mode-hint" matTooltip="Data is loaded page-by-page from the server">
+      <mat-icon class="hint-icon">cloud_done</mat-icon> Server-side pagination
+    </span>
+  </div>
+
+  <!-- Server-side paginated mode (no filters) -->
+  <ng-container *ngIf="useServerPagination">
+    <div *ngIf="serverBooks$ | async as pageBooks">
+      <div *ngIf="pageBooks.length === 0 && totalBooks === 0" class="no-results">
+        <mat-icon class="empty-icon">search_off</mat-icon>
+        <p>No books in the catalog yet.</p>
+      </div>
+
+      <div class="book-list">
+        <mat-card
+          *ngFor="let book of sortBooks(pageBooks)"
+          class="book-card"
+          [appHighlightOverdue]="book.dueDate"
+          [appHighlightPopular]="isPopular(book.id)">
+          <mat-card-header>
+            <mat-card-title>{{ book.title | uppercase }}</mat-card-title>
+            <mat-card-subtitle>{{ book.author }}</mat-card-subtitle>
+          </mat-card-header>
+          <img mat-card-image [src]="book.coverImage || '/no-cover.svg'" [alt]="book.title" class="book-cover"
+               (error)="onCoverError($event)" (load)="onCoverLoad($event)">
+          <mat-card-content>
+            <p>Genre: {{ book.genre }}</p>
+            <p *ngIf="book.publishedYear">Published: {{ book.publishedYear }}</p>
+            <p>
+              Status:
+              <span [ngClass]="{'available': book.isAvailable, 'borrowed': !book.isAvailable}">
+                {{ book.isAvailable ? 'Available' : 'Borrowed' }}
+              </span>
+            </p>
+            <p *ngIf="!book.isAvailable && book.dueDate">
+              Due: {{ book.dueDate | date:'mediumDate' }}
+            </p>
+          </mat-card-content>
+          <mat-card-actions>
+            <button mat-button color="primary" [routerLink]="['/books', book.id]">
+              <mat-icon>visibility</mat-icon> View Details
+            </button>
+          </mat-card-actions>
+        </mat-card>
+      </div>
+
+      <mat-paginator
+        [length]="totalBooks"
+        [pageSize]="pageSize"
+        [pageIndex]="pageIndex"
+        [pageSizeOptions]="[3, 6, 9, 12]"
+        (page)="onPageChange($event)"
+        showFirstLastButtons>
+      </mat-paginator>
+    </div>
+  </ng-container>
+
+  <!-- Client-side filtered mode (filters active or borrow mode) -->
+  <div *ngIf="!useServerPagination && (books$ | async) as allBooks">
+    <ng-container *ngIf="allBooks
+      | bookFilter:'genre':selectedGenre
+      | bookFilter:'author':searchAuthor
+      | bookFilter:'title':searchTitle
+      | bookFilter:'availability':selectedAvailability as filteredBooks">
+
+      <div *ngIf="filteredBooks.length === 0" class="no-results">
+        <mat-icon class="empty-icon">search_off</mat-icon>
+        <p>No books match your current filters.</p>
+        <button mat-button color="primary" (click)="clearFilters()">Clear All Filters</button>
+      </div>
+
+      <div class="book-list">
+        <mat-card
+          *ngFor="let book of getPagedBooks(filteredBooks)"
+          class="book-card"
+          [appHighlightOverdue]="book.dueDate"
+          [appHighlightPopular]="isPopular(book.id)">
+          <mat-card-header>
+            <mat-card-title>{{ book.title | uppercase }}</mat-card-title>
+            <mat-card-subtitle>{{ book.author }}</mat-card-subtitle>
+          </mat-card-header>
+          <img mat-card-image [src]="book.coverImage || '/no-cover.svg'" [alt]="book.title" class="book-cover"
+               (error)="onCoverError($event)" (load)="onCoverLoad($event)">
+          <mat-card-content>
+            <p>Genre: {{ book.genre }}</p>
+            <p *ngIf="book.publishedYear">Published: {{ book.publishedYear }}</p>
+            <p>
+              Status:
+              <span [ngClass]="{'available': book.isAvailable, 'borrowed': !book.isAvailable}">
+                {{ book.isAvailable ? 'Available' : 'Borrowed' }}
+              </span>
+            </p>
+            <p *ngIf="!book.isAvailable && book.dueDate">
+              Due: {{ book.dueDate | date:'mediumDate' }}
+            </p>
+          </mat-card-content>
+          <mat-card-actions>
+            <button mat-button color="primary" [routerLink]="['/books', book.id]">
+              <mat-icon>visibility</mat-icon> View Details
+            </button>
+            <button mat-raised-button color="accent"
+              *ngIf="isBorrowMode && book.isAvailable"
+              (click)="borrowBook(book)">
+              <mat-icon>book</mat-icon> Borrow
+            </button>
+            <span *ngIf="isBorrowMode && !book.isAvailable" class="unavailable-label">
+              Unavailable
+            </span>
+          </mat-card-actions>
+        </mat-card>
+      </div>
+
+      <mat-paginator
+        [length]="filteredBooks.length"
+        [pageSize]="pageSize"
+        [pageIndex]="pageIndex"
+        [pageSizeOptions]="[3, 6, 9, 12]"
+        (page)="onPageChange($event)"
+        showFirstLastButtons>
+      </mat-paginator>
+    </ng-container>
+  </div>
+</div>

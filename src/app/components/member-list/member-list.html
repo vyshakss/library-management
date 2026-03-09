@@ -1,0 +1,90 @@
+<div class="member-list-container">
+  <div class="header-row">
+    <h2>Library Members</h2>
+    <button mat-raised-button color="primary" routerLink="/members/add">
+      <mat-icon>person_add</mat-icon> Add Member
+    </button>
+  </div>
+
+  <div *ngIf="serverMembers$ | async as pageMembers">
+    <div *ngIf="pageMembers.length === 0 && totalMembers === 0" class="no-results">
+      <mat-icon class="empty-icon">people_outline</mat-icon>
+      <p>No members registered yet.</p>
+      <button mat-raised-button color="primary" routerLink="/members/add">Register First Member</button>
+    </div>
+
+    <mat-card *ngIf="pageMembers.length > 0">
+      <table mat-table [dataSource]="getSortedMembers(pageMembers)" class="full-width"
+             matSort [matSortActive]="sortActive" [matSortDirection]="sortDirection"
+             (matSortChange)="onSortChange($event)">
+        <ng-container matColumnDef="id">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>ID</th>
+          <td mat-cell *matCellDef="let member">{{ member.id }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="name">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Name</th>
+          <td mat-cell *matCellDef="let member">
+            <a [routerLink]="['/members', member.id]" class="member-link">
+              <strong>{{ member.name }}</strong>
+            </a>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="email">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Email</th>
+          <td mat-cell *matCellDef="let member">{{ member.email }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="phone">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Phone</th>
+          <td mat-cell *matCellDef="let member">{{ member.phone || '--' }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="membershipDate">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Member Since</th>
+          <td mat-cell *matCellDef="let member">{{ member.membershipDate | date:'mediumDate' }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="borrowedBooks">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Books Borrowed</th>
+          <td mat-cell *matCellDef="let member">
+            <span [ngClass]="{'has-books': member.borrowedBooks.length > 0}">
+              {{ member.borrowedBooks.length }}
+            </span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef>Actions</th>
+          <td mat-cell *matCellDef="let member">
+            <a mat-icon-button color="primary" [routerLink]="['/members', member.id]"
+              matTooltip="View details">
+              <mat-icon>visibility</mat-icon>
+            </a>
+            <a mat-icon-button [routerLink]="['/members', member.id, 'edit']"
+              matTooltip="Edit member">
+              <mat-icon>edit</mat-icon>
+            </a>
+            <button mat-icon-button color="warn" (click)="deleteMember(member)"
+              matTooltip="Delete member">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+      </table>
+
+      <mat-paginator
+        [length]="totalMembers"
+        [pageSize]="pageSize"
+        [pageIndex]="pageIndex"
+        [pageSizeOptions]="[5, 10, 25]"
+        (page)="onPageChange($event)"
+        showFirstLastButtons>
+      </mat-paginator>
+    </mat-card>
+  </div>
+</div>

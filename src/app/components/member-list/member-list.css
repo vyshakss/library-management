@@ -1,0 +1,45 @@
+.member-list-container {
+  padding: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.has-books {
+  color: #1976d2;
+  font-weight: bold;
+}
+
+.no-results {
+  text-align: center;
+  padding: 40px;
+  color: #666;
+}
+
+.empty-icon {
+  font-size: 48px;
+  width: 48px;
+  height: 48px;
+  color: #ccc;
+  display: block;
+  margin: 0 auto 16px;
+}
+
+.member-link {
+  color: #3f51b5;
+  text-decoration: none;
+}
+
+.member-link:hover {
+  text-decoration: underline;
+}

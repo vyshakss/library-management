@@ -1,0 +1,11 @@
+.loading-bar {
+  position: fixed;
+  top: 64px;
+  left: 0;
+  right: 0;
+  z-index: 999;
+}
+
+.main-content {
+  min-height: calc(100vh - 64px);
+}

@@ -1,0 +1,66 @@
+<div *ngIf="book$ | async as book" class="book-detail-container">
+  <button mat-button (click)="goBack()" class="back-btn">
+    <mat-icon>arrow_back</mat-icon> Back to Books
+  </button>
+
+  <mat-card class="detail-card" [appHighlightOverdue]="book.dueDate">
+    <div class="detail-layout">
+      <div class="cover-section">
+        <img [src]="book.coverImage || '/no-cover.svg'" [alt]="book.title" class="detail-cover"
+             (error)="onCoverError($event)" (load)="onCoverLoad($event)">
+      </div>
+      <div class="info-section">
+        <mat-card-header>
+          <mat-card-title>{{ book.title }}</mat-card-title>
+          <mat-card-subtitle>by {{ book.author }}</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="chip-row">
+            <mat-chip-set>
+              <mat-chip>{{ book.genre }}</mat-chip>
+              <mat-chip [ngClass]="{'available-chip': book.isAvailable, 'borrowed-chip': !book.isAvailable}">
+                {{ book.isAvailable ? 'Available' : 'Borrowed' }}
+              </mat-chip>
+            </mat-chip-set>
+          </div>
+
+          <div class="info-grid">
+            <p *ngIf="book.isbn"><strong>ISBN:</strong> {{ book.isbn }}</p>
+            <p *ngIf="book.publishedYear"><strong>Published:</strong> {{ book.publishedYear }}</p>
+          </div>
+
+          <p *ngIf="book.description" class="description">{{ book.description }}</p>
+
+          <div *ngIf="!book.isAvailable" class="borrow-info"
+            [ngClass]="{'overdue-info': isOverdue(book.dueDate)}">
+            <p><strong>Borrowed by:</strong> {{ memberName || ('Member #' + book.memberId) }}</p>
+            <p><strong>Borrow Date:</strong> {{ book.borrowDate | date:'mediumDate' }}</p>
+            <p><strong>Due Date:</strong> {{ book.dueDate | date:'mediumDate' }}
+              <span *ngIf="isOverdue(book.dueDate)" class="overdue-badge">
+                OVERDUE ({{ getDaysOverdue(book.dueDate) }} days)
+              </span>
+            </p>
+          </div>
+        </mat-card-content>
+        <mat-card-actions>
+          <button mat-raised-button color="primary"
+            *ngIf="book.isAvailable"
+            (click)="openBorrowDialog(book)">
+            <mat-icon>book</mat-icon> Borrow This Book
+          </button>
+          <button mat-raised-button color="accent"
+            *ngIf="!book.isAvailable"
+            (click)="returnBook(book)">
+            <mat-icon>assignment_return</mat-icon> Return This Book
+          </button>
+          <a mat-button [routerLink]="['/books', book.id, 'edit']">
+            <mat-icon>edit</mat-icon> Edit
+          </a>
+          <button mat-button color="warn" (click)="deleteBook(book)">
+            <mat-icon>delete</mat-icon> Delete
+          </button>
+        </mat-card-actions>
+      </div>
+    </div>
+  </mat-card>
+</div>

@@ -1,0 +1,92 @@
+<div *ngIf="member$ | async as member; else notFound" class="member-detail-container">
+  <button mat-button (click)="goBack()" class="back-btn">
+    <mat-icon>arrow_back</mat-icon> Back to Members
+  </button>
+
+  <mat-card class="detail-card">
+    <mat-card-header>
+      <mat-icon mat-card-avatar class="member-avatar">person</mat-icon>
+      <mat-card-title>{{ member.name }}</mat-card-title>
+      <mat-card-subtitle>Member since {{ member.membershipDate | date:'mediumDate' }}</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <div class="info-grid">
+        <div class="info-item">
+          <mat-icon>badge</mat-icon>
+          <div>
+            <span class="label">Member ID</span>
+            <span class="value">{{ member.id }}</span>
+          </div>
+        </div>
+        <div class="info-item">
+          <mat-icon>email</mat-icon>
+          <div>
+            <span class="label">Email</span>
+            <span class="value">{{ member.email }}</span>
+          </div>
+        </div>
+        <div class="info-item" *ngIf="member.phone">
+          <mat-icon>phone</mat-icon>
+          <div>
+            <span class="label">Phone</span>
+            <span class="value">{{ member.phone }}</span>
+          </div>
+        </div>
+        <div class="info-item">
+          <mat-icon>menu_book</mat-icon>
+          <div>
+            <span class="label">Books Borrowed</span>
+            <span class="value">{{ member.borrowedBooks.length }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="member-actions">
+        <a mat-raised-button color="primary" [routerLink]="['/members', member.id, 'edit']">
+          <mat-icon>edit</mat-icon> Edit Member
+        </a>
+      </div>
+
+      <mat-divider></mat-divider>
+
+      <h3 class="section-title">
+        <mat-icon>library_books</mat-icon> Currently Borrowed Books
+      </h3>
+
+      <div *ngIf="borrowedBooks$ | async as books">
+        <div *ngIf="books.length === 0" class="empty-state">
+          <mat-icon class="empty-icon">check_circle</mat-icon>
+          <p>This member has no books currently borrowed.</p>
+        </div>
+
+        <mat-list *ngIf="books.length > 0">
+          <mat-list-item *ngFor="let book of books" class="book-item">
+            <mat-icon matListItemIcon>book</mat-icon>
+            <div matListItemTitle>
+              <a [routerLink]="['/books', book.id]">{{ book.title }}</a>
+            </div>
+            <div matListItemLine>by {{ book.author }}</div>
+            <div matListItemLine *ngIf="book.dueDate">
+              Due: {{ book.dueDate | date:'mediumDate' }}
+              <span *ngIf="isOverdue(book.dueDate)" class="overdue-badge">
+                OVERDUE ({{ getDaysOverdue(book.dueDate) }} days)
+              </span>
+            </div>
+          </mat-list-item>
+        </mat-list>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>
+
+<ng-template #notFound>
+  <div class="not-found">
+    <mat-icon class="not-found-icon">person_off</mat-icon>
+    <h2>Member Not Found</h2>
+    <p>The member you're looking for doesn't exist.</p>
+    <button mat-raised-button color="primary" routerLink="/members">
+      Back to Members
+    </button>
+  </div>
+</ng-template>
